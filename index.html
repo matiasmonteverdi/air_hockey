@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Hockey - 2 Jugadores</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="container-fluid">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-10 col-xl-8">
+                    
+                    <!-- Menu Screen -->
+                    <div id="menuScreen" class="game-card card border-0">
+                        <div class="card-header header-gradient text-white text-center py-4">
+                            <h1 class="display-3 fw-bold mb-0">🏒 AIR HOCKEY</h1>
+                        </div>
+                        <div class="card-body p-5">
+                            <div class="row mb-4">
+                                <div class="col-md-6 mb-3">
+                                    <div class="card h-100 player-card-1">
+                                        <div class="card-header bg-primary text-white">
+                                            <h4 class="mb-0">👤 Jugador 1</h4>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-around">
+                                                <div class="text-center">
+                                                    <span class="control-key">W</span>
+                                                    <small class="d-block mt-2">Arriba</small>
+                                                </div>
+                                                <div class="text-center">
+                                                    <span class="control-key">S</span>
+                                                    <small class="d-block mt-2">Abajo</small>
+                                                </div>
+                                                <div class="text-center">
+                                                    <span class="control-key">A</span>
+                                                    <small class="d-block mt-2">Izq</small>
+                                                </div>
+                                                <div class="text-center">
+                                                    <span class="control-key">D</span>
+                                                    <small class="d-block mt-2">Der</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="card h-100 player-card-2">
+                                        <div class="card-header bg-danger text-white">
+                                            <h4 class="mb-0">👤 Jugador 2</h4>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-around">
+                                                <div class="text-center">
+                                                    <span class="control-key">↑</span>
+                                                    <small class="d-block mt-2">Arriba</small>
+                                                </div>
+                                                <div class="text-center">
+                                                    <span class="control-key">↓</span>
+                                                    <small class="d-block mt-2">Abajo</small>
+                                                </div>
+                                                <div class="text-center">
+                                                    <span class="control-key">←</span>
+                                                    <small class="d-block mt-2">Izq</small>
+                                                </div>
+                                                <div class="text-center">
+                                                    <span class="control-key">→</span>
+                                                    <small class="d-block mt-2">Der</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="alert alert-info" role="alert">
+                                <strong>🎯 Objetivo:</strong> Primer jugador en alcanzar <strong>7 puntos</strong> gana
+                            </div>
+                            
+                            <div class="text-center">
+                                <button id="start2PBtn" class="btn btn-lg btn-success btn-game px-5 py-3 me-3">
+                                    <strong>👥 2 JUGADORES</strong>
+                                </button>
+                                <button id="startVsAIBtn" class="btn btn-lg btn-primary btn-game px-5 py-3">
+                                    <strong>🤖 VS MÁQUINA</strong>
+                                </button>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h5 class="card-title">⚙️ Dificultad de la IA</h5>
+                                        <div class="btn-group w-100" role="group">
+                                            <input type="radio" class="btn-check" name="difficulty" id="diffEasy" value="easy">
+                                            <label class="btn btn-outline-success" for="diffEasy">😊 Fácil</label>
+                                            
+                                            <input type="radio" class="btn-check" name="difficulty" id="diffMedium" value="medium" checked>
+                                            <label class="btn btn-outline-warning" for="diffMedium">😐 Medio</label>
+                                            
+                                            <input type="radio" class="btn-check" name="difficulty" id="diffHard" value="hard">
+                                            <label class="btn btn-outline-danger" for="diffHard">😈 Difícil</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Game Screen -->
+                    <div id="gameScreen" class="game-card card border-0" style="display: none;">
+                        <div class="card-header bg-dark text-white py-3">
+                            <div class="row align-items-center">
+                                <div class="col-4 text-center">
+                                    <h3 class="score-display mb-0" style="color: var(--player1-color);">
+                                        🔵 <span id="score1">0</span>
+                                    </h3>
+                                    <small>Jugador 1</small>
+                                </div>
+                                <div class="col-4 text-center">
+                                    <h5 class="mb-0">AIR HOCKEY</h5>
+                                    <small class="text-muted">ESC para pausar</small>
+                                </div>
+                                <div class="col-4 text-center">
+                                    <h3 class="score-display mb-0" style="color: var(--player2-color);">
+                                        🔴 <span id="score2">0</span>
+                                    </h3>
+                                    <small id="player2Label">Jugador 2</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body p-0 canvas-container d-flex justify-content-center align-items-center">
+                            <canvas id="gameCanvas" width="800" height="500"></canvas>
+                            
+                            <!-- Pause Overlay -->
+                            <div id="pauseOverlay" class="pause-overlay" style="display: none;">
+                                <h2 class="text-white mb-4 text-center">⏸️ PAUSA</h2>
+                                <div class="text-center">
+                                    <button id="resumeBtn" class="btn btn-success btn-game me-3">Continuar</button>
+                                    <button id="menuBtn" class="btn btn-secondary btn-game">Menú</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Game Over Screen -->
+                    <div id="gameOverScreen" class="game-card card border-0 victory-card" style="display: none;">
+                        <div id="victoryHeader" class="card-header text-white text-center py-4">
+                            <h1 class="display-2 fw-bold mb-0">🏆</h1>
+                            <h2 class="display-4">¡VICTORIA!</h2>
+                        </div>
+                        <div class="card-body p-5 text-center">
+                            <h3 class="mb-4" id="winnerText"></h3>
+                            <div class="row justify-content-center mb-4">
+                                <div class="col-auto">
+                                    <div class="card bg-light">
+                                        <div class="card-body">
+                                            <h1 class="display-3 mb-0" id="finalScore"></h1>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button id="rematchBtn" class="btn btn-lg btn-primary btn-game me-3 px-4">
+                                Revancha
+                            </button>
+                            <button id="backMenuBtn" class="btn btn-lg btn-secondary btn-game px-4">
+                                Menú Principal
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
